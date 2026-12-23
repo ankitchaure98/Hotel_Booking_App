@@ -59,11 +59,10 @@ The frontend uses `REACT_APP_API_URL` when provided; otherwise it defaults to
 docker run -d --name mysql-container --network app-net -v mysql_data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_PASSWORD=root -e MYSQL_DATABASE=hotel_app -p 3306:3306 mysql:latest
 
 ####BACKEND####
-docker run -d --name backend-container --network app-net -e DB_PASSWORD=root -e DB_NAME=hotel_app -e DB_USERNAME=root -e DB_HOST=mysql-container -p 8080:8080 ankitchaure1998/hotelapp-backend8080:latest
+docker run -d --name backend-container --network app-net -e DB_PASSWORD=root -e DB_NAME=hotel_app -e DB_USERNAME=root -e DB_HOST=mysql-container -p 8080:8080 ankitchaure1998/hotel_app_backend_jenkins_8080:v5
 
 ####FRONTEND####
-without nginx: docker run -d --name frontend-container --network app-net -p 3000:3000 ankitchaure1998/hotelapp-frontend3000:latest
-with nginx: docker run -d --name frontend-container --network app-net -p 3000:3000 ankitchaure1998/hotelapp-nginx-frontend3000:latest
+docker run -d --name frontend-container --network app-net -p 3000:80 ankitchaure1998/hotel_app_frontend_jenkins_3000:v5
 
 ####DOCKER-COMPOSE####
 
