@@ -52,3 +52,17 @@ target/
 # Logs
 *.log
 .metadata/
+
+
+
+# Local database files
+*.mv.db
+*.trace.db
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Node dependencies
+node_modules/

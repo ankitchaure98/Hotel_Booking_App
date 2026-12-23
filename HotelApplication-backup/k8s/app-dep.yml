@@ -16,8 +16,8 @@ spec:
 
     spec:
       containers:
-      - name: backend-container
-        image: ankitchaure1998/hotel_app_backend_jenkins_8080:v5
+      - name: backend
+        image: ankitchaure1998/hotel-image:v2
 
         ports:
         - containerPort: 8080
@@ -34,9 +34,3 @@ spec:
             secretKeyRef:
               name: mysql-secrete
               key: password
-
-        - name: DB_HOST
-          valueFrom:
-            configMapKeyRef:
-              name: mysql-config
-              key: hostname
