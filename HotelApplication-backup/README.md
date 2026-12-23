@@ -20,7 +20,7 @@ Windows:
 mvnw.cmd spring-boot:run
 ```
 
-The API runs at `http://localhost:8080`.
+The API runs at `http://localhost:9090`.
 
 ## Available backend endpoints
 
@@ -42,7 +42,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3002`.
 
 
 <img width="1872" height="861" alt="image" src="https://github.com/user-attachments/assets/26c6f50b-d311-4c29-a467-6d3cf70559ab" />
@@ -50,7 +50,7 @@ Open `http://localhost:3000`.
 
 
 The frontend uses `REACT_APP_API_URL` when provided; otherwise it defaults to
-`http://localhost:8080/api`. A `.env.example` file is included.
+`http://localhost:9090/api`. A `.env.example` file is included.
 
 
 ## Run from Docker
