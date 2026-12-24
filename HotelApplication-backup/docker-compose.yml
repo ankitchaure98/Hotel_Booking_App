@@ -22,7 +22,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: hotelapp-backend:latest
+    image: ankitchaure1998/hotel_app_backend_9090:v1
     container_name: backend-container
     restart: unless-stopped
     environment:
@@ -32,7 +32,7 @@ services:
       DB_USERNAME: root
       DB_PASSWORD: root
     ports:
-      - "8080:8080"
+      - "9090:9090"
     depends_on:
       mysql:
         condition: service_healthy
@@ -41,13 +41,13 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    image: hotelapp-frontend:latest
+    image: ankitchaure1998/hotel_app_frontend_3002:v1
     container_name: frontend-container
     restart: unless-stopped
     environment:
-      REACT_APP_API_URL: http://localhost:8080/api
+      REACT_APP_API_URL: http://localhost:9090/api
     ports:
-      - "3000:80"
+      - "3002:80"
     depends_on:
       - backend
 

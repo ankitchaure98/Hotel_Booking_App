@@ -17,20 +17,32 @@ spec:
     spec:
       containers:
       - name: backend
-        image: ankitchaure1998/hotel-image:v2
+        image: ankitchaure1998/hotel_app_backend_9090:v1
 
         ports:
-        - containerPort: 8080
+        - containerPort: 9090
 
         env:
-        - name: MYSQL_DATABASE
+        - name: DB_NAME
           valueFrom:
             configMapKeyRef:
               name: mysql-config
               key: database
 
-        - name: MYSQL_ROOT_PASSWORD
+        - name: DB_PASSWORD
           valueFrom:
             secretKeyRef:
               name: mysql-secrete
               key: password
+
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: mysql-config
+              key: DB_HOST
+
+        - name: DB_PORT
+          value: "3306"
+
+        - name: DB_USERNAME
+          value: "root"

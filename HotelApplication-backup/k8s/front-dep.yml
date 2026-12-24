@@ -17,9 +17,9 @@ spec:
     spec:
       containers:
       - name: frontend-container
-        image: ankitchaure1998/hotel_app_frontend_jenkins_3000:v5
+        image: ankitchaure1998/hotel_app_frontend_3002:v1
         imagePullPolicy: Always
 
         ports:
-        - containerPort: 3000
+        - containerPort: 3002
           protocol: TCP
